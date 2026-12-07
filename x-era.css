@@ -142,3 +142,7 @@ a.calc-card.is-active:hover {
     .calc-card h3 { font-size: 16.5px; }
     .about-col h3 { font-size: 18px; }
 }
+
+/* Чуть плотнее затемнение на контактах — фото там светлое и пёстрое */
+#contact .parallax-overlay{background:rgba(0,0,0,.68)}
+
