@@ -25,6 +25,14 @@
   body::before{content:none}
   .wrap{max-width:960px; margin:0 auto; min-height:calc(100vh - 72px); display:flex; flex-direction:column}
   h1{font-size:25px; line-height:1.22; margin:0 0 8px; font-weight:700; letter-spacing:.01em; text-transform:uppercase; color:#fff; text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .brand{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+  .brand-mark{
+    font-weight:800; font-size:15px; letter-spacing:.22em; color:#fff;
+    padding:5px 11px 5px 13px; border-radius:7px;
+    background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+    border:1px solid rgba(255,255,255,.45); text-shadow:0 1px 8px rgba(0,0,0,.35);
+  }
+  .brand-sub{font-size:12.5px; letter-spacing:.10em; text-transform:uppercase; color:rgba(255,255,255,.72)}
   .sub{color:rgba(255,255,255,.84); font-size:15px; margin:0 0 12px}
   .grid{display:grid; grid-template-columns:1fr 340px; gap:18px; align-items:start}
   .card{
@@ -137,6 +145,7 @@
     Так бывает, если калькулятор открыт в предпросмотре или браузер заблокировал скрипты.
     Скачайте файл и откройте его двойным щелчком — тогда всё считается.
   </div>
+  <div class="brand"><span class="brand-mark">X-ERA</span><span class="brand-sub">бюро переводов</span></div>
   <h1>ПЕРЕВОД СВИДЕТЕЛЬСТВ, ID, УДОСТОВЕРЕНИЙ, ДИПЛОМОВ</h1>
   <p class="sub">Расчёт стоимости перевода с русского языка и на русский язык.</p>
   <p class="note">
