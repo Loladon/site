@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Parallax Starter - Free HTML CSS Template
 
 TemplateMo 612 Parallax Starter
@@ -53,8 +53,7 @@ https://templatemo.com/tm-612-parallax-starter
                 return;
             }
 
-            var speed = parseFloat(bg.getAttribute('data-speed'));
-            if (isNaN(speed)) speed = 0.5;   // 0 — это «без параллакса», а не «по умолчанию»
+            var speed = parseFloat(bg.getAttribute('data-speed')) || 0.5;
 
             // How far is the section center from the viewport center?
             // sectionCenterY: vertical center of the section in viewport coords

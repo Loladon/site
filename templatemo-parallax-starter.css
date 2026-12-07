@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Parallax Starter - Free HTML CSS Template
    
 TemplateMo 612 Parallax Starter
@@ -141,10 +141,10 @@ img {
    maximum room for large vertical translations */
 .parallax-bg {
     position: absolute;
-    top: 0;
+    top: -50%;
     left: 0;
     width: 100%;
-    height: 100%;
+    height: 200%;
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
