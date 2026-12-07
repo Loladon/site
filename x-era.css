@@ -154,3 +154,7 @@ a.calc-card.is-active:hover {
 /* Первый экран: фото светлое, чуть плотнее затемнение под белый текст */
 #home .parallax-overlay{background:rgba(0,0,0,.58)}
 
+
+/* Первый экран: показываем фото целиком, чтобы не резать названия стран */
+#home .parallax-bg{background-size:contain; background-position:center center}
+
