@@ -150,3 +150,7 @@ a.calc-card.is-active:hover {
 /* Кадрируем фон «Мы предлагаем» левее, чтобы в кадр попал ноутбук */
 #about .parallax-bg{background-position:2% center}
 
+
+/* Первый экран: фото светлое, чуть плотнее затемнение под белый текст */
+#home .parallax-overlay{background:rgba(0,0,0,.58)}
+
