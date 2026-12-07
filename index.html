@@ -1,90 +1,141 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Бюро переводов — калькуляторы стоимости</title>
-<style>
-  *{box-sizing:border-box}
-  body{
-    margin:0; min-height:100vh; padding:40px 16px 56px;
-    color:#fff; background:#0a2136;
-    background-image:radial-gradient(900px 500px at 70% -10%, #16496f 0%, #0b2740 45%, #061321 100%);
-    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:760px; margin:0 auto}
-  h1{font-size:26px; line-height:1.25; margin:0 0 10px; font-weight:700}
-  .brand{display:flex; align-items:center; gap:10px; margin-bottom:18px}
-  .brand-mark{
-    font-weight:800; font-size:15px; letter-spacing:.22em; color:#fff;
-    padding:5px 11px 5px 13px; border-radius:7px;
-    background:linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
-    border:1px solid rgba(255,255,255,.45);
-  }
-  .brand-sub{font-size:12.5px; letter-spacing:.10em; text-transform:uppercase; color:rgba(255,255,255,.72)}
-  .sub{color:rgba(255,255,255,.78); margin:0 0 28px; font-size:15px}
-  .list{display:grid; gap:12px}
-  a.card{
-    display:flex; align-items:center; gap:14px;
-    padding:18px 20px; border-radius:14px; text-decoration:none; color:inherit;
-    background:rgba(255,255,255,.92); color:#1d2430;
-    border:1px solid rgba(255,255,255,.6);
-    box-shadow:0 14px 36px rgba(3,12,24,.35);
-    transition:transform .12s, box-shadow .12s;
-  }
-  a.card:hover{transform:translateY(-2px); box-shadow:0 18px 44px rgba(3,12,24,.45)}
-  .card .icon{
-    width:44px; height:44px; border-radius:12px; flex:none;
-    background:#e8f0fa; color:#1f5fa8; display:flex; align-items:center; justify-content:center;
-    font-size:20px; font-weight:700;
-  }
-  .card .title{display:block; font-weight:600; font-size:16px}
-  .card .desc{display:block; font-size:13px; color:#6b7481; margin-top:2px}
-  .card .arrow{margin-left:auto; color:#9fb2cc; font-size:20px}
-  .soon{
-    padding:18px 20px; border-radius:14px;
-    background:rgba(255,255,255,.10); border:1px dashed rgba(255,255,255,.28);
-    color:rgba(255,255,255,.7); font-size:14px;
-  }
-  .foot{margin-top:28px; font-size:13px; color:rgba(255,255,255,.6); line-height:1.6}
-  .foot a{color:rgba(255,255,255,.85)}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X-ERA — агентство переводов</title>
+<meta name="description" content="Агентство X-ERA: профессиональный перевод документов, нотариальное заверение, более 45 языков. Расчёт стоимости онлайн.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="templatemo-parallax-starter.css">
+<link rel="stylesheet" href="x-era.css">
 </head>
 <body>
-<div class="wrap">
-  <h1>Калькуляторы стоимости</h1>
-  <p class="sub">Перевод документов. Выберите нужный калькулятор.</p>
 
-  <div class="list">
-    <a class="card" href="svidetelstva/">
-      <span class="icon">₽</span>
-      <span>
-        <span class="title">Свидетельства, ID, удостоверения, дипломы</span>
-        <span class="desc">45 языков, объём и заверка</span>
-      </span>
-      <span class="arrow">→</span>
-    </a>
+<!-- Навигация -->
+<nav id="templatemo-nav">
+    <div class="nav-container">
+        <a href="#home" class="nav-logo">X-ERA</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">ГЛАВНАЯ</a></li>
+            <li><a href="#about">УСЛУГИ</a></li>
+            <li><a href="#services">РАСЧЁТ СТОИМОСТИ</a></li>
+            <li><a href="#contact">КОНТАКТЫ</a></li>
+        </ul>
+    </div>
+</nav>
 
-    <!--
-      Другие калькуляторы добавляются так: папка с названием латиницей,
-      внутри неё файл index.html, здесь — ещё одна карточка:
+<!-- Экран 1: главный -->
+<section id="home" class="parallax-section">
+    <div class="parallax-bg" data-speed="0.5" style="background-image: url('images/parallax-bg-01.jpg')"></div>
+    <div class="parallax-overlay"></div>
+    <div class="section-content">
+        <h1 class="section-title hero-title">АГЕНТСТВО X-ERA</h1>
+        <p class="section-subtitle caps">СЕРВИС ПРОФЕССИОНАЛЬНЫХ ПЕРЕВОДОВ</p>
+        <a href="#about" class="btn-scroll">ПОДРОБНЕЕ</a>
+    </div>
+</section>
 
-      <a class="card" href="pasporta/">
-        <span class="icon">₽</span>
-        <span>
-          <span class="title">Паспорта</span>
-          <span class="desc">Страница данных, разворот, визы</span>
-        </span>
-        <span class="arrow">→</span>
-      </a>
-    -->
-  </div>
+<!-- Экран 2: мы предлагаем -->
+<section id="about" class="parallax-section">
+    <div class="parallax-bg" data-speed="0.45" style="background-image: url('images/parallax-bg-02.jpg')"></div>
+    <div class="parallax-overlay"></div>
+    <div class="section-content">
+        <h2 class="section-title">МЫ ПРЕДЛАГАЕМ</h2>
 
-  <p class="foot">
-    Заказать перевод: мессенджер МАХ или Telegram <a href="https://t.me/Lola_Vladimirovna">@Lola_Vladimirovna</a>.<br>
-    Документы принимаем в отсканированном виде. Срок — от 1 рабочего дня.
-  </p>
-</div>
+        <div class="about-cols about-cols-text">
+            <div class="about-col">
+                <h3>Качество, скорость и точность</h3>
+                <p>Донецкий переводческий сервис предлагает полный спектр услуг по специализированному переводу любой сложности. Мы объединяем опыт, глубокие знания языков и отраслевую экспертизу, чтобы обеспечить безупречный результат для бизнеса и частных клиентов.</p>
+
+                <h3>Почему выбирают нас?</h3>
+                <p>Мы работаем с более чем 40 языками мира, охватывая все ключевые направления международной коммуникации. Наш приоритет — высокая точность формулировок и соблюдение сроков. Удобный формат онлайн-заказов позволяет оформить заявку за пару кликов, а наши специалисты готовы приступить к работе 24/7.</p>
+            </div>
+
+            <div class="about-col">
+                <h3>Нотариальное удостоверение</h3>
+                <p>Для официального использования документов за рубежом или в судебных инстанциях мы предлагаем нотариальное заверение перевода. Мы учитываем все требования принимающих органов и законодательства, обеспечивая легитимность ваших бумаг. Процедура выполняется быстро и в строгом соответствии с нормами.</p>
+
+                <h3>Преимущества работы с нами</h3>
+                <ul class="benefits">
+                    <li>Более 45 языков в работе (включая редкие направления).</li>
+                    <li>Удобный онлайн-формат заказа услуг.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Экран 3: калькулятор -->
+<section id="services" class="parallax-section">
+    <div class="parallax-bg" data-speed="0.55" style="background-image: url('images/parallax-bg-03.jpg')"></div>
+    <div class="parallax-overlay overlay-dark"></div>
+    <div class="section-content">
+        <h2 class="section-title">КАЛЬКУЛЯТОР</h2>
+        <p class="section-subtitle caps">РАСЧЁТ СТОИМОСТИ ПЕРЕВОДОВ</p>
+
+        <div class="calc-grid">
+            <a class="calc-card is-active" href="svidetelstva/">
+                <h3>СВИДЕТЕЛЬСТВА • ID • ДИПЛОМЫ</h3>
+                <span class="calc-go">РАССЧИТАТЬ →</span>
+            </a>
+
+            <div class="calc-card is-soon">
+                <h3>ЮРИДИЧЕСКИЕ • МЕДИЦИНСКИЕ • ТЕХНИЧЕСКИЕ ДОКУМЕНТЫ</h3>
+                <span class="calc-go">СКОРО</span>
+            </div>
+
+            <div class="calc-card is-soon">
+                <h3>РАСЧЁТ ПО КОЛИЧЕСТВУ ЗНАКОВ</h3>
+                <span class="calc-go">СКОРО</span>
+            </div>
+
+            <div class="calc-card is-soon">
+                <h3>ПАСПОРТА • ДОКУМЕНТЫ В ВИДЕ КНИЖЕК</h3>
+                <span class="calc-go">СКОРО</span>
+            </div>
+
+            <div class="calc-card is-soon">
+                <h3>ПРАВОУСТАНАВЛИВАЮЩИЕ ДОКУМЕНТЫ</h3>
+                <span class="calc-go">СКОРО</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Экран 4: контакты -->
+<section id="contact" class="parallax-section">
+    <div class="parallax-bg" data-speed="0.5" style="background-image: url('images/parallax-bg-05.jpg')"></div>
+    <div class="parallax-overlay overlay-medium"></div>
+    <div class="section-content">
+        <h2 class="section-title">КОНТАКТЫ</h2>
+        <p class="section-subtitle caps">ОТВЕЧАЕМ В МЕССЕНДЖЕРАХ — ТАМ БЫСТРЕЕ ВСЕГО</p>
+
+        <div class="contact-buttons">
+            <a class="contact-btn" href="https://max.ru/u/f9LHodD0cOJnNJnxlQDMxl0vVkJ3yajT45y6u_9NgsFTt8sR0gGnDjawcyQ" target="_blank" rel="noopener">
+                <b>МЕССЕНДЖЕР МАХ</b>
+                <span>Написать нам</span>
+            </a>
+            <a class="contact-btn" href="https://t.me/Lola_Vladimirovna" target="_blank" rel="noopener">
+                <b>TELEGRAM</b>
+                <span>@Lola_Vladimirovna</span>
+            </a>
+        </div>
+
+        <p class="section-subtitle caps" style="margin-top:28px">ДОКУМЕНТЫ ПРИНИМАЕМ В ОТСКАНИРОВАННОМ ВИДЕ</p>
+    </div>
+</section>
+
+<footer id="templatemo-footer">
+    <p>© X-ERA · агентство переводов · <a href="#services">Рассчитать стоимость</a></p>
+</footer>
+
+<script src="templatemo-parallax-script.js"></script>
 </body>
 </html>
