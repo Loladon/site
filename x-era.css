@@ -1,4 +1,4 @@
-/* X-ERA — дополнения к шаблону TemplateMo 612 Parallax */
+﻿/* X-ERA — дополнения к шаблону TemplateMo 612 Parallax */
 
 /* --- Блок «Мы предлагаем»: две текстовые колонки без картинок --- */
 .about-cols-text .about-col p {
@@ -145,4 +145,8 @@ a.calc-card.is-active:hover {
 
 /* Чуть плотнее затемнение на контактах — фото там светлое и пёстрое */
 #contact .parallax-overlay{background:rgba(0,0,0,.68)}
+
+
+/* Кадрируем фон «Мы предлагаем» левее, чтобы в кадр попал ноутбук */
+#about .parallax-bg{background-position:2% center}
 
