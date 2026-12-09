@@ -156,8 +156,8 @@ a.calc-card.is-active:hover {
 
 /* Знак в шапке */
 .nav-logo{display:inline-flex;align-items:center;gap:12px}
-.nav-logo-mark{height:32px;width:auto;display:block}
+.nav-logo-mark{height:26px;width:auto;display:block}
 @media (max-width:768px){
-  .nav-logo-mark{height:26px}
+  .nav-logo-mark{height:26px;margin-top:1px}
   .nav-logo{gap:9px}
 }
