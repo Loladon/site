@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.png" type="image/png">
 <title>РАСЧЁТ ПО КОЛИЧЕСТВУ ЗНАКОВ — X-ERA</title>
 <meta name="description" content="Расчёт стоимости перевода по количеству знаков: 45 языков, цена за знак, нотариальное заверение.">
 
@@ -54,7 +55,10 @@
   .nav-logo{
     font-family:var(--oswald); font-size:22px; font-weight:600; letter-spacing:4px;
     color:#fff; text-decoration:none;
+    display:inline-flex; align-items:center; gap:12px;
   }
+  .nav-logo-mark{height:32px; width:auto; display:block}
+  @media (max-width:768px){ .nav-logo-mark{height:26px} .nav-logo{gap:9px} }
   .nav-links{list-style:none; display:flex; gap:32px; margin:0; padding:0}
   .nav-links a{
     font-family:var(--oswald); font-size:13px; font-weight:400; letter-spacing:2.5px;
@@ -234,7 +238,10 @@
   .nav-logo{
     font-family:var(--oswald); font-size:22px; font-weight:600; letter-spacing:4px;
     color:#fff; text-decoration:none;
+    display:inline-flex; align-items:center; gap:12px;
   }
+  .nav-logo-mark{height:32px; width:auto; display:block}
+  @media (max-width:768px){ .nav-logo-mark{height:26px} .nav-logo{gap:9px} }
   .nav-links{list-style:none; display:flex; gap:32px; margin:0; padding:0}
   .nav-links a{
     font-family:var(--oswald); font-size:13px; font-weight:400; letter-spacing:2.5px;
@@ -385,7 +392,7 @@
 
 <nav id="nav">
   <div class="nav-container">
-    <a href="../" class="nav-logo">X-ERA TRANSLATE</a>
+    <a href="../" class="nav-logo"><img src="../images/logo.png" alt="" class="nav-logo-mark">X-ERA TRANSLATE</a>
     <ul class="nav-links">
       <li><a href="../">ГЛАВНАЯ</a></li>
       <li><a href="../#about">УСЛУГИ</a></li>
