@@ -485,7 +485,19 @@
         <p class="hint">Чем мельче шрифт, тем больше текста на странице — и тем выше стоимость страницы.</p>
       </div>
 
-      <div class="field">
+            <div class="field" id="copyBlock">
+        <div class="lblrow">
+          <span class="lbl">Нотариальное удостоверение копии</span>
+          <span class="badge" id="copyBadge">не нужно</span>
+        </div>
+        <div class="slider">
+          <input type="range" id="copy" min="0" max="20" step="1" value="0">
+          <div class="ticks"><span>0</span><span>10</span><span>20</span></div>
+        </div>
+        <p class="hint">Копию документа заверяет нотариус — 218 ₽ за страницу. Если копия не нужна, оставьте 0.</p>
+      </div>
+
+<div class="field">
         <div class="lblrow"><span class="lbl">Заверка перевода</span></div>
         <div class="seg">
           <label><input type="radio" name="zav" value="100" checked><span>Агентство</span></label>
@@ -962,6 +974,24 @@
   var FONTS = [{"code": 500, "name": "Крупный", "pt": 14}, {"code": 200, "name": "Стандартный", "pt": 12}, {"code": 300, "name": "Средний", "pt": 11}, {"code": 400, "name": "Мелкий", "pt": 10}];
   var NOTARY_FEE = 1400;
 
+  var COPY_PAGE = 218;
+
+  function copyFee() {
+    var el = document.getElementById('copy');
+    if (!el) return 0;
+    var n = parseInt(el.value, 10) || 0;
+    var badge = document.getElementById('copyBadge');
+    if (badge) {
+      if (!n) badge.textContent = 'не нужно';
+      else {
+        var w = (n % 10 === 1 && n % 100 !== 11) ? 'страница'
+              : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'страницы' : 'страниц');
+        badge.textContent = n + ' ' + w;
+      }
+    }
+    return n * COPY_PAGE;
+  }
+
   var byCode = {};
   for (var i = 0; i < LANGS.length; i++) byCode[String(LANGS[i].code)] = LANGS[i];
 
@@ -1003,7 +1033,7 @@
     var notary = checkedValue('zav') === '200';
 
     var base = lang.base[font];
-    var total = Math.round(base * pages) + (notary ? NOTARY_FEE : 0);
+    var total = Math.round(base * pages) + (notary ? NOTARY_FEE : 0) + copyFee();
 
     elBadge.textContent = pagesWord(pages);
     elSum.textContent = fmt(total);
@@ -1013,6 +1043,10 @@
   elPages.oninput = render;
   var inputs = document.querySelectorAll('input[name="font"], input[name="zav"]');
   for (var j = 0; j < inputs.length; j++) inputs[j].onchange = render;
+
+  var elCopy = document.getElementById('copy');
+  if (elCopy) elCopy.oninput = render;
+
 
   render();
 

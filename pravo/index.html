@@ -446,7 +446,19 @@
         <p class="hint">Для госактов и технических паспортов укажите количество чертежей.</p>
       </div>
 
-      <div class="field">
+            <div class="field" id="copyBlock">
+        <div class="lblrow">
+          <span class="lbl">Нотариальное удостоверение копии</span>
+          <span class="badge" id="copyBadge">не нужно</span>
+        </div>
+        <div class="slider">
+          <input type="range" id="copy" min="0" max="20" step="1" value="0">
+          <div class="ticks"><span>0</span><span>10</span><span>20</span></div>
+        </div>
+        <p class="hint">Копию документа заверяет нотариус — 218 ₽ за страницу. Если копия не нужна, оставьте 0.</p>
+      </div>
+
+<div class="field">
         <div class="lblrow"><span class="lbl">Заверка перевода</span></div>
         <div class="seg">
           <label><input type="radio" name="zav" value="100" checked><span>Агентство</span></label>
@@ -568,6 +580,24 @@
 ];
   var NOTARY_FEE = 1400;
 
+  var COPY_PAGE = 218;
+
+  function copyFee() {
+    var el = document.getElementById('copy');
+    if (!el) return 0;
+    var n = parseInt(el.value, 10) || 0;
+    var badge = document.getElementById('copyBadge');
+    if (badge) {
+      if (!n) badge.textContent = 'не нужно';
+      else {
+        var w = (n % 10 === 1 && n % 100 !== 11) ? 'страница'
+              : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'страницы' : 'страниц');
+        badge.textContent = n + ' ' + w;
+      }
+    }
+    return n * COPY_PAGE;
+  }
+
   var byCode = {};
   for (var i = 0; i < DOCS.length; i++) byCode[String(DOCS[i].code)] = DOCS[i];
 
@@ -621,7 +651,7 @@
 
     var idx = Math.round((pages - 1) * 2);
     var base = doc.base[idx] + (doc.aa ? sheets * doc.aa : 0);
-    var total = base + (notaryChecked() ? NOTARY_FEE : 0);
+    var total = base + (notaryChecked() ? NOTARY_FEE : 0) + copyFee();
     elSum.textContent = fmt(total);
   }
 
@@ -630,6 +660,10 @@
   elSheets.oninput = render;
   var radios = document.querySelectorAll('input[name="zav"]');
   for (var j = 0; j < radios.length; j++) radios[j].onchange = render;
+
+  var elCopy = document.getElementById('copy');
+  if (elCopy) elCopy.oninput = render;
+
 
   render();
 
