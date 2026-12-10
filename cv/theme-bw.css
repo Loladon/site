@@ -110,3 +110,8 @@ body.style-glow-both h1.text-primary{
 /* у ролика сверху 1% чёрной полосы — сдвигаем кадр, чтобы её не было видно */
 .profile-media .profile-video{object-position:center 1.6%}
 .profile-media img{object-position:center top}
+
+/* Кадр = содержимое видео без чёрных полос: 718×1212 */
+.profile-media{aspect-ratio:718/1212;flex:0 0 auto;width:100%}
+.profile-media .profile-video{object-position:center center}
+.profile-media img{object-position:center center}
