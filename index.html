@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="templatemo-parallax-starter.css?v=20261209d">
-<link rel="stylesheet" href="x-era.css?v=20261209d">
+<link rel="stylesheet" href="templatemo-parallax-starter.css?v=20261210a">
+<link rel="stylesheet" href="x-era.css?v=20261210a">
 </head>
 <body>
 
@@ -34,7 +34,7 @@
 
 <!-- Экран 1: главный -->
 <section id="home" class="parallax-section">
-    <div class="parallax-bg" data-speed="0.5" style="background-image: url('images/parallax-bg-01.jpg?v=12')"></div>
+    <div class="parallax-bg" data-speed="0.5" style="background-image: url('images/parallax-bg-01.jpg?v=13')"></div>
     <div class="parallax-overlay"></div>
     <div class="section-content">
         <h1 class="section-title hero-title">АГЕНТСТВО X-ERA</h1>
@@ -45,7 +45,7 @@
 
 <!-- Экран 2: мы предлагаем -->
 <section id="about" class="parallax-section">
-    <div class="parallax-bg" data-speed="0.5" style="background-image: url('images/parallax-bg-02.jpg?v=12')"></div>
+    <div class="parallax-bg" data-speed="0.5" data-bg="images/parallax-bg-02.jpg?v=13"></div>
     <div class="parallax-overlay"></div>
     <div class="section-content">
         <h2 class="section-title">МЫ ПРЕДЛАГАЕМ</h2>
@@ -82,7 +82,7 @@
 
 <!-- Экран 3: калькулятор -->
 <section id="services" class="parallax-section">
-    <div class="parallax-bg" data-speed="0.5" style="background-image: url('images/parallax-bg-03.jpg?v=11')"></div>
+    <div class="parallax-bg" data-speed="0.5" data-bg="images/parallax-bg-03.jpg?v=13"></div>
     <div class="parallax-overlay overlay-dark"></div>
     <div class="section-content">
         <h2 class="section-title">КАЛЬКУЛЯТОР</h2>
@@ -119,7 +119,7 @@
 
 <!-- Экран 4: контакты -->
 <section id="contact" class="parallax-section">
-    <div class="parallax-bg" data-speed="0.5" style="background-image: url('images/parallax-bg-05.jpg?v=11')"></div>
+    <div class="parallax-bg" data-speed="0.5" data-bg="images/parallax-bg-05.jpg?v=13"></div>
     <div class="parallax-overlay overlay-medium"></div>
     <div class="section-content">
         <h2 class="section-title">КОНТАКТЫ</h2>
@@ -153,6 +153,29 @@
     <p>© X-ERA &middot; г. Донецк, ДНР &middot; 2026 &middot; Все права защищены</p>
 </footer>
 
-<script src="templatemo-parallax-script.js?v=20261209d"></script>
+<script src="templatemo-parallax-script.js?v=20261210a"></script>
+
+<script>
+/* Фоны секций грузим по мере приближения к экрану — страница открывается быстрее */
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.parallax-bg[data-bg]'));
+  function load(el) {
+    if (el.dataset.loaded) return;
+    el.dataset.loaded = '1';
+    el.style.backgroundImage = "url('" + el.dataset.bg + "')";
+  }
+  if (!items.length) return;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '500px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(load);
+  }
+})();
+</script>
 </body>
 </html>
