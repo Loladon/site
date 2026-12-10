@@ -115,3 +115,8 @@ body.style-glow-both h1.text-primary{
 .profile-media{aspect-ratio:718/1212;flex:0 0 auto;width:100%}
 .profile-media .profile-video{object-position:center center}
 .profile-media img{object-position:center center}
+
+/* Кадр ровно как у видео: 718×1284 */
+.profile-media{aspect-ratio:718/1284;flex:0 0 auto;width:100%;background:#0b0b0b}
+.profile-media .profile-video{object-position:center center}
+.profile-media img{width:100%;height:100%;object-fit:cover;object-position:center center}
