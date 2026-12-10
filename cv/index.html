@@ -46,7 +46,10 @@
             <div class="row g-5">
                 <div class="col-lg-4 sticky-lg-top vh-100">
                     <div class="d-flex flex-column h-100 text-center overflow-auto shadow">
-                        <img class="w-100 img-fluid mb-4" src="img/profile.jpg" alt="Image">
+                        <div class="profile-media mb-4">
+                            <img class="w-100 img-fluid" src="img/profile.jpg" alt="Лола Приян">
+                            <video class="profile-video" src="img/profile.mp4" poster="img/profile.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+                        </div>
                         <h1 class="text-primary mt-2">Лола Приян</h1>
                         <div class="mb-4" style="height: 22px;">
                             <h4 class="typed-text-output d-inline-block text-light"></h4>
@@ -468,6 +471,32 @@
       b.classList.add('active');
     });
   });
+</script>
+
+<script>
+  (function () {
+    var box = document.querySelector('.profile-media');
+    if (!box) return;
+    var video = box.querySelector('.profile-video');
+    if (!video) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData) return;
+
+    video.addEventListener('playing', function () { box.classList.add('playing'); });
+    video.addEventListener('ended', function () { box.classList.remove('playing'); });
+    video.addEventListener('error', function () { box.classList.remove('playing'); });
+
+    // страховка: если событие ended не придёт, вернём фото по таймеру
+    video.addEventListener('loadedmetadata', function () {
+      if (video.duration && isFinite(video.duration)) {
+        setTimeout(function () { box.classList.remove('playing'); }, video.duration * 1000 + 400);
+      }
+    });
+
+    var p = video.play();
+    if (p && p.catch) { p.catch(function () { box.classList.remove('playing'); }); }
+  })();
 </script>
 </body>
 </html>
